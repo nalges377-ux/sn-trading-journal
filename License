@@ -1,33 +1,33 @@
-Copyright (c) 2026 Sudarshan Nalge. All rights reserved.
+Copyright (c) 2026 Sudarshan Nalge. All Rights Reserved.
+This software, including its source code, design, features, documentation, and associated materials, is the exclusive intellectual property of **Sudarshan Nalge**.
 
-No permission is given to copy, modify, distribute, sublicense or sell
-this software, in whole or in part, without written permission from the
-copyright holder.
+1. Restrictions
+No person or organization is permitted to do any of the following without prior written permission from the copyright holder:
 
-This software is provided "as is", without warranty of any kind. It is a
-record-keeping tool and does not give financial or trading advice. The
-copyright holder is not liable for any loss arising from its use.
+- Use or access this software for unauthorized purposes.
+- Copy, reproduce, or duplicate the software, in whole or in part.
+- Modify, edit, adapt, or create derivative works.
+- Distribute, publish, share, or redistribute the software.
+- Sell, resell, sublicense, rent, or commercially exploit the software.
+- Reverse engineer, decompile, or attempt to extract the source code.
+- Claim ownership or authorship of this software.
 
-------------------------------------------------------------
-Third-party notice
-The idea and report sections follow simonro/Trading-Journal-AI
-(MIT License, Copyright (c) 2026 Tape to Edge).
-Any material from that project remains under the MIT License:
+2. Ownership
+All intellectual property rights, copyrights, and ownership rights belong exclusively to **Sudarshan Nalge.
+No ownership rights or licenses are transferred to any person through access to or possession of this software.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+3. Permission and Licensing
+Any use, modification, reproduction, distribution, or commercial exploitation requires explicit prior written authorization from the copyright holder.
+Unauthorized use of this software is strictly prohibited.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+4. Disclaimer of Warranty
+This software is provided "AS IS", without warranty of any kind, express or implied.
+This software is intended solely as a record-keeping tool and does not provide financial, investment, or trading advice.
+The copyright holder shall not be held liable for any direct, indirect, incidental, or consequential damages arising from the use or inability to use this software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR PERFORMANCE OF THE
-SOFTWARE.
+5. Termination
+Any permission granted may be revoked if its conditions are violated. Unauthorized use may result in legal action under applicable copyright and intellectual property laws.
+
+
+**Copyright (c) 2026 Sudarshan Nalge. All Rights Reserved.**
+**UNAUTHORIZED USE, COPYING, MODIFICATION, DISTRIBUTION OR SALE IS STRICTLY PROHIBITED.**
