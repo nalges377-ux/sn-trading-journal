@@ -1,0 +1,5 @@
+journal-backup*.json
+trades.json
+account.json
+trades.csv
+ReportHistory*.html
