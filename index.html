@@ -707,7 +707,7 @@ const norm=a=>a.trim().toLowerCase().replace(/\s+/g,' ');
 const keep=v=>{try{localStorage.setItem(LK,JSON.stringify(v));return true}catch(e){return false}};
 const QS=['What was the name of your first school?','What was your childhood nickname?','In which village or town were you born?','What was the name of your first teacher?'];
 function recover(d){const l=get(),f=d.querySelector('form');
- f.innerHTML=`<div class="logo">SN</div><h2>Reset password</h2><p id="rq"></p><div class="pw"><input type="password" id="ra" placeholder="Your answer"></div><div class="pw"><input type="password" id="rn" placeholder="New password" autocomplete="new-password"></div><div class="pw"><input type="password" id="rc" placeholder="Repeat new password" autocomplete="new-password"></div><button class="go">Save and log in</button><small id="lm" aria-live="polite"></small><button type="button" id="rb">Back</button>`;
+ f.innerHTML=`<div class="logo">SN</div><div class="brandname">SN Trading Journal</div><h2>Reset password</h2><p id="rq"></p><div class="pw"><input type="password" id="ra" placeholder="Your answer"></div><div class="pw"><input type="password" id="rn" placeholder="New password" autocomplete="new-password"></div><div class="pw"><input type="password" id="rc" placeholder="Repeat new password" autocomplete="new-password"></div><button class="go">Save and log in</button><small id="lm" aria-live="polite"></small><button type="button" id="rb">Back</button>`;
  $('#rq').textContent=l.q;$('#ra').focus();$('#rb').onclick=()=>location.reload();
  f.onsubmit=e=>{e.preventDefault();const m=x=>$('#lm').textContent=x,p=$('#rn').value;
   if(hash(norm($('#ra').value),l.salt)!=l.ans)return m('That answer is not correct.');if(p.length<4)return m('Use at least 4 characters.');if(p!=$('#rc').value)return m('The two new passwords do not match.');
@@ -735,7 +735,7 @@ let li=0;setInterval(()=>{const q=document.querySelector('#login .quote');if(q)q
 const field='display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:10px';
 function lock(){try{if(sessionStorage.getItem(K+'_stay')){sessionStorage.removeItem(K+'_stay');return}}catch(e){}
  const d=document.createElement('div');d.id='login';
- d.innerHTML=art()+`<form><div class="logo">SN</div><h2>Your <em>Trading Journal</em><br>and Trade Tracker</h2><p>Record every trade, see your patterns and review each day. Enter your password to continue.</p><div class="pw"><input type="password" id="lp" placeholder="Password" aria-label="Password" autocomplete="current-password"><button type="button" id="le">Show</button></div><button class="go">Log in</button><small id="lm" aria-live="polite"></small><button type="button" id="lf">Forgot password</button></form>`;
+ d.innerHTML=art()+`<form><div class="logo">SN</div><div class="brandname">SN Trading Journal</div><h2>Your <em>Trading Journal</em><br>and Trade Tracker</h2><p>Record every trade, see your patterns and review each day. Enter your password to continue.</p><div class="pw"><input type="password" id="lp" placeholder="Password" aria-label="Password" autocomplete="current-password"><button type="button" id="le">Show</button></div><button class="go">Log in</button><small id="lm" aria-live="polite"></small><button type="button" id="lf">Forgot password</button></form>`;
  const rest=[...document.body.children];rest.forEach(e=>e.inert=true);document.body.append(d);
  if(!get()){signup(d,rest);tabs(d,1);return}
  tabs(d,0);
@@ -751,7 +751,7 @@ function accounts(){let l=[];try{l=JSON.parse(localStorage.getItem('sn_accounts'
 const go=id=>{try{localStorage.setItem('sn_acc',id);location.reload()}catch(e){$('#lm').textContent='Could not switch account in this browser.'}};
 function tabs(d,reg){const t=document.createElement('div');t.className='x-tabs';
  t.innerHTML=['Login','Register'].map((n,i)=>`<button type="button" aria-pressed="${i==reg}">${n}</button>`).join('');
- d.querySelector('form .logo').nextElementSibling.before(t);
+ d.querySelector('form .brandname').nextElementSibling.before(t);
  const pv=document.createElement('details');pv.style.cssText='margin-top:14px;font-size:12px;text-align:left;line-height:1.5';
  pv.innerHTML=`<summary style="cursor:pointer;text-align:center">Privacy Policy</summary>
  <p><b>What is saved:</b> your account name, password and security answer (stored as scrambled codes), trades, notes, photos and settings.</p>
@@ -770,7 +770,7 @@ function tabs(d,reg){const t=document.createElement('div');t.className='x-tabs';
   all.forEach(a=>sel.add(new Option(a.name,a.id,false,a.id===ACC)));sel.onchange=()=>go(sel.value);d.querySelector('.pw').before(sel)}}
 // New person, or data was cleared: the same screen asks to create an account.
 function signup(d,rest){const f=d.querySelector('form');
- f.innerHTML=`<div class="logo">SN</div><h2>Create your<br><em>new account</em></h2><p>Set a password for your trading journal. It is saved only in this browser.</p><div class="x-new"><input type="text" id="nn" placeholder="Account name" aria-label="Account name" maxlength="30" autocomplete="off"><input type="password" id="np" placeholder="New password" aria-label="New password" autocomplete="new-password"><input type="password" id="nc" placeholder="Repeat password" aria-label="Repeat password" autocomplete="new-password"><label for="nq" class="x-q"><b>Security question</b><span>Used to reset your password if you forget it.</span></label><select id="nq">${QS.map(q=>`<option>${q}</option>`).join('')}</select><input type="text" id="na" placeholder="Your answer (to recover password)" aria-label="Your answer" autocomplete="off"></div><button class="go">Create new account</button><small id="lm" aria-live="polite"></small>`;
+ f.innerHTML=`<div class="logo">SN</div><div class="brandname">SN Trading Journal</div><h2>Create your<br><em>new account</em></h2><p>Set a password for your trading journal. It is saved only in this browser.</p><div class="x-new"><input type="text" id="nn" placeholder="Account name" aria-label="Account name" maxlength="30" autocomplete="off"><input type="password" id="np" placeholder="New password" aria-label="New password" autocomplete="new-password"><input type="password" id="nc" placeholder="Repeat password" aria-label="Repeat password" autocomplete="new-password"><label for="nq" class="x-q"><b>Security question</b><span>Used to reset your password if you forget it.</span></label><select id="nq">${QS.map(q=>`<option>${q}</option>`).join('')}</select><input type="text" id="na" placeholder="Your answer (to recover password)" aria-label="Your answer" autocomplete="off"></div><button class="go">Create new account</button><small id="lm" aria-live="polite"></small>`;
  const rb=Object.assign(document.createElement('button'),{type:'button',textContent:'Restore data from backup'}),ri=Object.assign(document.createElement('input'),{type:'file',accept:'.json',hidden:true,id:'lin'});
  f.append(rb,ri);const empty=()=>!['#nn','#np','#nc','#na'].some(i=>$(i).value);
  rb.onclick=()=>{if(!empty()&&!form()?.lock)return;ri.value='';ri.click()};
@@ -1049,4 +1049,5 @@ body.hidebal .eye .slash{display:inline}body.hidebal .balv{font-size:0!important
 (()=>{const key='sn_hidebal';try{document.body.classList.toggle('hidebal',localStorage.getItem(key)==='1')}catch(e){}
 document.addEventListener('click',e=>{if(!e.target.closest('.eye'))return;const on=document.body.classList.toggle('hidebal');try{localStorage.setItem(key,on?'1':'0')}catch(x){}})})();
 </script>
+<style>.brandname{text-align:center;font:800 22px system-ui,sans-serif;margin:-6px 0 16px}</style>
 </body></html>
