@@ -758,6 +758,9 @@ function lock(){try{if(sessionStorage.getItem(K+'_stay')){sessionStorage.removeI
  const d=document.createElement('div');d.id='login';
  d.innerHTML=art()+`<form><div class="logo">SN</div><div class="brandname">SN Trading Journal</div><h2>Your <em>Trading Journal</em><br>and Trade Tracker</h2><p>Record every trade, see your patterns and review each day. Enter your password to continue.</p><div class="pw"><input type="password" id="lp" placeholder="Password" aria-label="Password" autocomplete="current-password"><button type="button" id="le">Show</button></div><button class="go">Log in</button><small id="lm" aria-live="polite"></small><button type="button" id="lf">Forgot password</button></form>`;
  const rest=[...document.body.children];rest.forEach(e=>e.inert=true);document.body.append(d);
+ const dis=document.createElement('p');dis.id='disclaimer';dis.style.cssText='order:5;grid-column:1/-1;width:100%;max-width:900px;margin:24px auto;padding:0 16px;font-size:13px;line-height:1.7;text-align:center;opacity:.75';
+ dis.innerHTML='<b>Disclaimer:</b> This software is only for recording trades and tracking performance. It does not give financial advice, signals or recommendations.<br>Trading involves significant risk of loss, and past performance does not guarantee future results. All decisions are at your own risk.<br>The developer, Sudarshan Nalge, is not liable for any losses or damages. <b>USE AT YOUR OWN RISK. TRADE RESPONSIBLY. DYOR.</b>';
+ const by=[...d.querySelectorAll('.x-by')].pop();by?by.after(dis):d.append(dis);
  // Always open at the top, on the login form, not part-way down the preview.
  try{history.scrollRestoration='manual'}catch(e){}
  const top=()=>{d.scrollTop=0;scrollTo(0,0)};requestAnimationFrame(top);addEventListener('load',()=>setTimeout(top,0),{once:true});
