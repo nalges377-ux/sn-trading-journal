@@ -758,6 +758,9 @@ function lock(){try{if(sessionStorage.getItem(K+'_stay')){sessionStorage.removeI
  const d=document.createElement('div');d.id='login';
  d.innerHTML=art()+`<form><div class="logo">SN</div><div class="brandname">SN Trading Journal</div><h2>Your <em>Trading Journal</em><br>and Trade Tracker</h2><p>Record every trade, see your patterns and review each day. Enter your password to continue.</p><div class="pw"><input type="password" id="lp" placeholder="Password" aria-label="Password" autocomplete="current-password"><button type="button" id="le">Show</button></div><button class="go">Log in</button><small id="lm" aria-live="polite"></small><button type="button" id="lf">Forgot password</button></form>`;
  const rest=[...document.body.children];rest.forEach(e=>e.inert=true);document.body.append(d);
+ // Always open at the top, on the login form, not part-way down the preview.
+ try{history.scrollRestoration='manual'}catch(e){}
+ const top=()=>{d.scrollTop=0;scrollTo(0,0)};requestAnimationFrame(top);addEventListener('load',()=>setTimeout(top,0),{once:true});
  if(!get()){signup(d,rest);tabs(d,1);return}
  tabs(d,0);
  $('#lp').focus();
