@@ -732,7 +732,7 @@ function recover(d){const l=get(),f=d.querySelector('form');
  $('#rq').textContent=l.q;$('#ra').focus();$('#rb').onclick=()=>location.reload();
  f.onsubmit=e=>{e.preventDefault();const m=x=>$('#lm').textContent=x,p=$('#rn').value;
   if(hash(norm($('#ra').value),l.salt)!=l.ans)return m('That answer is not correct.');if(p.length<4)return m('Use at least 4 characters.');if(p!=$('#rc').value)return m('The two new passwords do not match.');
-  if(!keep({...l,hash:hash(p,l.salt)}))return m('Could not save in this browser.');d.remove();show('dash');scrollTo(0,0);[...document.body.children].forEach(e=>e.inert=false)}}
+  const nh=hash(p,l.salt);if(!keep({...l,hash:nh})||get()?.hash!=nh)return m('Could not save in this browser.');try{sessionStorage.setItem(K+'_reset','1')}catch(e){}location.reload()}}
 // Preview beside the login form. The figures are made-up samples, not the user's trades.
 const art=()=>{
  const stat=(n,v,c='')=>`<div class="x-c"><small>${n}</small><b class="${c}">${v}</b></div>`;
@@ -752,7 +752,7 @@ const art=()=>{
  <div class="x-c"><h3>Results <small>sample</small></h3><div class="x-grid">${stat('Win rate','67%','x-g')}${stat('Avg R:R','1:2.1')}${stat('Best day','+$847','x-g')}${stat('Max drawdown','-4.2%','x-r')}</div></div></div>`};
 // The line under the login button changes every 4 seconds.
 const LINES=['Protect your capital. Review every trade.','Never move your stop loss further away.','Risk small so you can trade tomorrow.','Wait for the candle to close.','Do not chase a move you missed.','One good trade beats five random trades.','Stop after your daily loss limit.','No revenge trading.','Size the position before you enter.','Write down why you took the trade.','A small loss is part of the plan.','Follow your setup, not your emotions.','No setup, no trade.','Accept the stop loss before you enter.','Patience is a position too.'];
-let li=0;setInterval(()=>{const q=document.querySelector('#login .quote');if(q)q.textContent=LINES[li=(li+1)%LINES.length]},2000);
+let li=0;setInterval(()=>{const q=document.querySelector('#login .quote');if(q)q.textContent=LINES[li=(li+1)%LINES.length]},6000);
 
 // Chart pattern study cards on the login page. Each path is a list of price levels (0-100).
 function patterns(){const P=[
@@ -782,8 +782,9 @@ function lock(){try{if(sessionStorage.getItem(K+'_stay')){sessionStorage.removeI
  const top=()=>{d.scrollTop=0;scrollTo(0,0)};requestAnimationFrame(top);addEventListener('load',()=>setTimeout(top,0),{once:true});
  if(!get()){signup(d,rest);tabs(d,1);return}
  tabs(d,0);
+ try{if(sessionStorage.getItem(K+'_reset')){sessionStorage.removeItem(K+'_reset');$('#lm').textContent='New password saved. Log in with your new password.';$('#lm').style.setProperty('color','#137a4b','important');$('#lm').style.fontWeight='600'}}catch(e){}
  $('#lp').focus();
- d.querySelector('form').onsubmit=e=>{e.preventDefault();if(ok($('#lp').value)){d.remove();show('dash');scrollTo(0,0);rest.forEach(e=>e.inert=false)}else{$('#lm').textContent='Wrong password.';$('#lp').value=''}};
+ d.querySelector('form').onsubmit=e=>{e.preventDefault();if(ok($('#lp').value)){d.remove();show('dash');scrollTo(0,0);rest.forEach(e=>e.inert=false)}else{$('#lm').removeAttribute('style');$('#lm').textContent='Wrong password.';$('#lp').value=''}};
  $('#le').onclick=()=>{const i=$('#lp'),h=i.type=='password';i.type=h?'text':'password';$('#le').textContent=h?'Hide':'Show'};
  let sure=false;let asked=false;$('#lf').onclick=async()=>{if(get().q&&!asked){asked=true;recover(d);const er=document.createElement('p');er.innerHTML='<button type="button" id="lf">I forgot the answer too</button>';d.querySelector('form').append(er);let s2=false;er.firstChild.onclick=async()=>{if(!s2){s2=true;er.firstChild.textContent='Delete all data and remove password';return}await pdb('readwrite',x=>x.clear()).catch(()=>{});localStorage.removeItem(K);localStorage.removeItem(LK);location.reload()};return}if(!sure){sure=true;$('#lf').textContent='Delete all data and remove password';$('#lm').textContent='The only way in without the password is to erase this journal. You can then restore a backup.';return}
   await pdb('readwrite',s=>s.clear()).catch(()=>{});localStorage.removeItem(K);localStorage.removeItem(LK);location.reload()}}
