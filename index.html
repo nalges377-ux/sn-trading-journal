@@ -168,7 +168,7 @@ document.addEventListener('reset',e=>e.target.querySelectorAll('.spell').forEach
 <label>15 min market trend<select name="trend15"><option value="">Not set</option><option>Uptrend</option><option>Downtrend</option><option>Sideways</option></select></label>
 <label>Best price while open<input type="number" step="any" name="best"></label><label>Worst price while open<input type="number" step="any" name="worst"></label>
 <label class="full">Notes<textarea name="notes" rows="3" placeholder="Why did you take it? How did you feel?"></textarea></label>
-<div style="grid-column:1/-1"><label>Trade photo<input type="file" id="pin" accept="image/*"></label><img id="pimg" hidden alt="Trade photo" style="max-width:100%;max-height:320px;margin:8px 0;display:block"><button type="button" id="pdel" hidden>Remove photo</button></div>
+<div style="grid-column:1/-1"><label>Trade photo<input type="file" id="pin" accept="image/*"></label><button type="button" id="ppaste">Paste image</button> <small id="pmsg" aria-live="polite">Copy a screenshot, then press Ctrl+V or this button.</small><img id="pimg" hidden alt="Trade photo" style="max-width:100%;max-height:320px;margin:8px 0;display:block"><button type="button" id="pdel" hidden>Remove photo</button></div>
 <button class="pri full">Save trade</button></form>
 <small>For forex, gold or options lots, enter your broker’s P&amp;L so the result is correct.</small></div></section>
 
@@ -267,6 +267,11 @@ async function loadPhoto(id){photo=undefined;$('#pin').value='';showPhoto();if(!
 function savePhoto(id){if(photo===undefined)return;const u=photo;photo=undefined;pdb('readwrite',s=>u?s.put(u,id):s.delete(id)).catch(()=>document.body.appendChild(Object.assign(document.createElement('div'),{id:'toast',role:'alert',textContent:'The photo could not be saved.'})))}
 function pickPhoto(file){if(!file)return;const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;
  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);showPhoto(photo=c.toDataURL('image/jpeg',.85))};img.src=url}
+// Paste a copied image into the Add / Edit trade form.
+document.addEventListener('paste',e=>{if($('#add').hidden||$('#login'))return;const i=[...e.clipboardData?.items||[]].find(x=>x.type.startsWith('image/'));if(!i)return;e.preventDefault();$('#pin').value='';pickPhoto(i.getAsFile())});
+$('#ppaste').onclick=async()=>{const say=m=>$('#pmsg').textContent=m;
+ try{for(const c of await navigator.clipboard.read()){const t=c.types.find(x=>x.startsWith('image/'));if(t){$('#pin').value='';pickPhoto(await c.getType(t));return say('Image pasted. Click Save trade.')}}say('No image is copied yet.')}
+ catch(x){say('The browser blocked the button. Press Ctrl+V instead.')}};
 $('#pin').onchange=e=>pickPhoto(e.target.files[0]);$('#pdel').onclick=()=>{photo=null;$('#pin').value='';showPhoto()};
 function fresh(){edit=null;loadPhoto();$('#f').reset();otherBoxes();$('#f').date.value=day(new Date());show('add')}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>b.dataset.v=='add'?fresh():show(b.dataset.v));
@@ -310,9 +315,9 @@ function xmParse(raw){
  const body=s.slice(a,z<0?s.length:z),re=/(\d{4}\.\d\d\.\d\d) ?(\d\d:\d\d:\d\d) ?(\d{6,}) ?(buy|sell)/g,m=[...body.matchAll(re)];
  const open=[],out=[];let skipped=0;
  m.forEach((h,i)=>{const r=body.slice(h.index+h[0].length,i+1<m.length?m[i+1].index:body.length);
-  const d=r.match(/^ ?(\d+\.\d\d) ?([A-Za-z]\S*?) ?(\d+\.\d{2,5}?) ?(\d{9})(?!\d)/),e=r.match(/(in|out) ?(-?\d+\.\d\d) ?(-?\d+\.\d\d) ?(-?\d+\.\d\d)/);
+  const d=r.match(/^ ?(\d+\.\d\d) ?([A-Za-z].{0,24}?) ?(\d+(?:\.\d+?)?) ?(\d{9,10})(?!\d)/),e=r.match(/(in|out) ?(-?\d+\.\d\d) ?(-?\d+\.\d\d) ?(-?\d+\.\d\d)/);
   if(!d||!e){skipped++;return}
-  const x={date:h[1].replace(/\./g,'-'),time:h[2],side:h[4]=='buy'?'Buy':'Sell',qty:+d[1],sym:d[2],price:+d[3],order:d[4],com:+e[2],swap:+e[3],profit:+e[4]};
+  const x={date:h[1].replace(/\./g,'-'),time:h[2],side:h[4]=='buy'?'Buy':'Sell',qty:+d[1],sym:d[2].replace(/ /g,''),price:+d[3],order:d[4],com:+e[2],swap:+e[3],profit:+e[4]};
   if(e[1]=='in'){open.push(x);return}
   // pick the opening deal whose price difference best explains the reported profit
   const k=/gold|xau/i.test(x.sym)?100:/btc|eth/i.test(x.sym)?1:100000;
