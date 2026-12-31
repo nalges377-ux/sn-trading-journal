@@ -432,7 +432,7 @@ function cal(){const y=mon.getFullYear(),m=mon.getMonth(),days={};S.t.forEach(t=
  let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="hd">${d}</div>`).join(''),w='',wp=0,wd=0,total=0,td=0;
  for(let i=0;i<cells;i++){const n=i-first+1;
   if(n<1||n>len)h+='<div></div>';else{const v=days[day(new Date(y,m,n))];
-   if(v){const s=sum(v);wp+=s;wd++;total+=s;td++;h+=`<div class="${s<0?'bd':'gd'}">${n}<br><b class="${cls(s)}">${money(s)}</b><small>${v.length} trade${v.length>1?'s':''}</small><small>${Math.round(v.filter(x=>x>0).length/v.length*100)}% win</small></div>`}else h+=`<div>${n}</div>`}
+   if(v){const s=sum(v);wp+=s;wd++;total+=s;td++;h+=`<div data-day="${day(new Date(y,m,n))}" class="${s<0?'bd':'gd'}">${n}<br><b class="${cls(s)}">${money(s)}</b><small>${v.length} trade${v.length>1?'s':''}</small><small>${Math.round(v.filter(x=>x>0).length/v.length*100)}% win</small></div>`}else h+=`<div data-day="${day(new Date(y,m,n))}">${n}</div>`}
   if(i%7==6){w+=`<div class="c"><small>Week ${(i+1)/7}</small>${wd?`<strong class="${cls(wp)}">${money(wp)}</strong><small>${wd} day${wd>1?'s':''}</small>`:'<small>No trades</small>'}</div>`;wp=0;wd=0}}
  $('#cgrid').innerHTML=h;$('#weeks').innerHTML=w;
  $('#mname').textContent=mon.toLocaleDateString('en',{month:'long',year:'numeric'});
@@ -557,13 +557,13 @@ function dcal(){const y=mon.getFullYear(),m=mon.getMonth(),days={};S.t.forEach(t
   for(const x of row){if(!cols.includes(x.getDay()))continue;const key=day(x),v=x.getMonth()==m&&days[key];
    if(x.getMonth()!=m){cells+='<div></div>';continue}
    const num=key==day(new Date())?`<span class="today"><em>${x.getDate()}</em></span>`:x.getDate();
-   if(v){const s=sum(v);ws+=s;wd++;cells+=`<div class="${s<0?'bd':'gd'}" data-day="${key}">${num}<b class="${cls(s)}">${money(s)}</b><small>${v.length} trade${v.length>1?'s':''}</small><small>${Math.round(v.filter(x=>x>0).length/v.length*100)}% win</small></div>`}else cells+=`<div>${num}</div>`}
+   if(v){const s=sum(v);ws+=s;wd++;cells+=`<div class="${s<0?'bd':'gd'}" data-day="${key}">${num}<b class="${cls(s)}">${money(s)}</b><small>${v.length} trade${v.length>1?'s':''}</small><small>${Math.round(v.filter(x=>x>0).length/v.length*100)}% win</small></div>`}else cells+=`<div data-day="${key}">${num}</div>`}
   total+=ws;td+=wd;h+=cells+`<div class="wk"><small>WEEK ${++week}</small><b class="${wd?cls(ws):''}">${wd?money(ws):S.cur+'0'}</b><small>${wd} day${wd==1?'':'s'}</small></div>`}
  const g=$('#dcal');g.style.gridTemplateColumns=`repeat(${cols.length},minmax(0,1fr)) minmax(80px,1fr)`;g.innerHTML=h;
  $('#dname').textContent=mon.toLocaleDateString('en',{month:'long',year:'numeric'});
  $('#mtd').innerHTML=`Month <b class="${cls(total)}">${money(total)}</b> · ${td} day${td==1?'':'s'}`}
 $('#dprev').onclick=()=>{go(-1);dcal()};$('#dnext').onclick=()=>{go(1);dcal()};
-$('#dcal').onclick=e=>{const d=e.target.closest('[data-day]')?.dataset.day;if(d){review();$('#rday').value=d;review();show('days')}};
+$('#dcal').onclick=$('#cgrid').onclick=e=>{const d=e.target.closest('[data-day]')?.dataset.day;if(d)dayPop(d)};
 $('#all').onclick=()=>show('list');
 $('#range').onchange=()=>{dash();if(!$('#rep').hidden)reports()};
 for(const i of $('#goals').elements){i.value={...GOALS,...S.goals}[i.name];i.onchange=()=>{S.goals={...GOALS,...S.goals,[i.name]:+i.value||0};if(save())okpop();dash()}}
@@ -1149,4 +1149,72 @@ document.addEventListener('click',e=>{if(!e.target.closest('.eye'))return;const 
 <style>.brandname{text-align:center;font:800 22px system-ui,sans-serif;margin:-6px 0 16px}</style>
 <style>.upbox{text-align:center;padding:32px 16px;border:2px dashed #8b5cf6;border-radius:16px;background:linear-gradient(160deg,rgba(124,58,237,.16),rgba(168,85,247,.04))}.upbox svg{width:56px;height:56px;padding:13px;box-sizing:border-box;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.upbox h2{margin:14px 0 4px}.upbox p{margin:0;opacity:.75}.upbox .chips{display:flex;justify-content:center;gap:8px;margin:16px 0}.upbox .chips span{padding:4px 14px;border:1px solid #8b5cf6;border-radius:99px;font-size:13px;font-weight:700}.upbox button{min-width:180px}</style>
 <style>nav #logout{color:#f87171!important;border:1px solid #f87171!important;border-radius:99px;background:none;justify-content:center;text-align:center;margin-top:8px}</style>
+<dialog id="dpop"><form method="dialog" id="dform">
+<header><div><h2 id="dtitle"></h2><small>Diary entry</small></div><button type="button" id="dx" aria-label="Close">✕</button></header>
+<div class="body"><div class="two"><div><small>TRADES</small><b id="dn"></b></div><div><small>P&amp;L</small><b id="dpl"></b></div></div>
+<label>TITLE<input id="dt" placeholder="e.g., Great trading day!"></label>
+<label>NOTES<textarea id="dnote" rows="4" placeholder="Write about your trading day, lessons learned, emotions..."></textarea></label>
+<label><span class="row">MOOD RATING<b id="dmv"></b></span><input type="range" id="dmood" min="1" max="10"></label>
+<div class="row"><small>Bad</small><small>Neutral</small><small>Great</small></div>
+<button type="button" class="link" id="dview">View day review →</button></div>
+<footer><button type="button" id="dc">Cancel</button><button id="dsave">Save Entry</button></footer></form></dialog>
+<style>
+#dpop{width:min(520px,94vw);max-height:92vh;padding:0;border:1px solid #2a2a35;border-radius:18px;background:#111115;color:#f4f4f6;overflow:auto}
+#dpop #dform{display:block;margin:0;padding:0}#dpop header>div{display:block}#dpop header button{flex:none;align-self:start}
+#dpop::backdrop{background:#000a;backdrop-filter:blur(3px)}
+#dpop header,#dpop footer{display:flex;justify-content:space-between;gap:14px;padding:18px 22px;background:none;position:static}
+#dpop header{border-bottom:1px solid #24242c}#dpop footer{border-top:1px solid #24242c}#dpop h2{margin:0}
+#dpop .body{padding:18px 22px;display:grid;gap:14px}
+#dpop .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}#dpop .two>div{background:#19191f;border-radius:14px;padding:14px}#dpop .two b{display:block;font-size:26px}
+#dpop label{display:grid;gap:8px;font-size:13px}#dpop input,#dpop textarea{width:100%;box-sizing:border-box;background:#19191f;color:inherit;border:1px solid #2a2a35;border-radius:12px;padding:12px}
+#dpop .row{display:flex;justify-content:space-between}
+#dmood{appearance:none;height:9px;padding:0!important;border:0!important;background:linear-gradient(90deg,#ef4444,#eab308,#22c55e)!important}
+#dmood::-webkit-slider-thumb{appearance:none;width:19px;height:19px;border-radius:50%;background:#1677ff}
+#dpop footer button{flex:1;padding:14px;border-radius:12px;border:1px solid #2a2a35;background:#09090c;color:#fff}
+#dpop footer #dsave{border:0;background:linear-gradient(90deg,#7c5cff,#c050f0)}
+</style>
+<script>
+let popDay='';
+const moodText=()=>{const v=+$('#dmood').value;$('#dmv').textContent=(v<4?'🙁':v<7?'😐':'🙂')+' '+v+'/10'};
+function dayPop(d){popDay=d;const T=S.t.filter(t=>t.date==d),n=sum(T.map(pl)),m=S.dmeta?.[d]||{};
+ $('#dtitle').textContent=new Date(d+'T00:00').toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'});
+ $('#dn').textContent=T.length;$('#dpl').textContent=money(n);$('#dpl').className=cls(n);
+ $('#dt').value=m.title||'';$('#dnote').value=S.notes?.[d]||'';$('#dmood').value=m.mood||5;moodText();$('#dpop').showModal()}
+$('#dmood').oninput=moodText;
+$('#dx').onclick=$('#dc').onclick=()=>$('#dpop').close();
+$('#dform').onsubmit=e=>{const d=popDay,note=$('#dnote').value.trim();S.notes??={};S.dmeta??={};
+ note?S.notes[d]=note:delete S.notes[d];S.dmeta[d]={title:$('#dt').value.trim(),mood:+$('#dmood').value};
+ if(save())okpop();render();$('#jd').onchange()};
+$('#dview').onclick=()=>{$('#dpop').close();review();$('#rday').value=popDay;review();show('days')};
+</script>
+<style>button:not(:disabled),a[href],summary,select,label[for],input[type=checkbox],input[type=radio],input[type=range],input[type=file],input[type=date],tr.row,[data-day],[role=button]{cursor:pointer}button:disabled{cursor:default}#cgrid>[data-day]:hover,#dcal>[data-day]:hover{outline:2px solid #8b5cf6;outline-offset:-2px}</style>
+<style>
+html:root:not(.light):not(:has(#login)){--bg:#09090b;--p:#121214;--l:#242429;--t:#f4f4f5;--m:#80808a;--g:#34d399;--r:#f87171}
+html:root:not(.light):not(:has(#login)) body,html:root:not(.light):not(:has(#login)) header{background:var(--bg)!important}
+html:root:not(.light):not(:has(#login)) nav{background:#0e0e10!important;border-color:var(--l)}
+html:root:not(.light):not(:has(#login)) nav button[aria-current=true]{background:#1c1c20!important;color:#fff;box-shadow:inset 3px 0 #8b5cf6}
+html:root:not(.light):not(:has(#login)) .c{background:linear-gradient(160deg,#141417,#101012);border-color:var(--l);border-radius:16px}
+html:root:not(.light):not(:has(#login)) :is(input:not([type=range]):not([type=checkbox]),select,textarea){background-color:#17171a;border-color:var(--l)}
+html:root:not(.light):not(:has(#login)) #dpop{background:#111113}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+html:root:not([data-look=terminal]):not(:has(#login)) :is(body,button,input,select,textarea,dialog){font-family:Inter,system-ui,"Segoe UI",sans-serif}
+html:not(:has(#login)) body{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+html:not(:has(#login)) :is(h1,h2,h3){font-weight:700;letter-spacing:-.02em}
+html:not(:has(#login)) .c strong{font-weight:800;letter-spacing:-.02em}
+html:not(:has(#login)) button{font-weight:600;border-radius:12px}
+html:not(:has(#login)) input:not([type=range]),select,textarea{border-radius:12px}
+html:not(:has(#login)) nav button{font-weight:500;border-radius:12px}
+html:not(:has(#login)) .c{transition:border-color .2s}
+html:root:not(.light):not(:has(#login)) .c:hover{border-color:#3a3a42}
+</style>
+<style>
+html:root:not([data-look=terminal]) #login,html:root:not([data-look=terminal]) #login *{font-family:Inter,system-ui,"Segoe UI",sans-serif}
+html body #login :is(input,select){border-radius:14px!important}
+html body #login form h2{font-weight:800;letter-spacing:-.03em}
+html body #login button{font-weight:700;letter-spacing:.01em}
+html body #login .go{width:100%;border-radius:14px!important;transition:transform .15s}
+html body #login .go:hover{transform:translateY(-2px)}
+</style>
 </body></html>
