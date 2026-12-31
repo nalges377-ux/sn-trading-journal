@@ -1217,4 +1217,11 @@ html body #login button{font-weight:700;letter-spacing:.01em}
 html body #login .go{width:100%;border-radius:14px!important;transition:transform .15s}
 html body #login .go:hover{transform:translateY(-2px)}
 </style>
+<style>
+html:root.light:not(:has(#login)){--bg:#e9ecf4;--p:#ffffff;--l:#b9c1d4;--t:#0b1020;--m:#3d465e;--g:#0b6e3a;--r:#b4161c}
+html:root.light:not(:has(#login)) body,html:root.light:not(:has(#login)) header{background:var(--bg)!important}
+html:root.light:not(:has(#login)) nav{background:#fff!important;border-color:var(--l)}
+html:root.light:not(:has(#login)) .c{box-shadow:0 2px 8px rgba(20,28,60,.10)}
+html:root.light nav #logout{color:#b4161c!important;border-color:#b4161c!important}
+</style>
 </body></html>
